@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cozy Corner untuk Gewa 💕</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Stars / Floating Particles -->
+    <div id="particle-container"></div>
+
+    <!-- Music Player Controls -->
+    <div class="music-control" id="music-toggle" aria-label="Putar Musik">
+        <svg class="icon-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span class="music-tooltip">Nyalakan Musik 🎵</span>
+    </div>
+    
+    <!-- Audio Element (Ganti src dengan link lagu favorit jika diinginkan) -->
+    <audio id="bg-music" loop src="https://archive.org/download/AlsPlaylistMixedGenre/Bruno%20Mars%20-%20Just%20the%20Way%20You%20Are.mp3"></audio>
+
+    <!-- Global Back to Home Button -->
+    <button class="back-btn" id="global-back-btn" aria-label="Kembali ke Beranda" style="display: none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Kembali</span>
+    </button>
+
+    <!-- App Container -->
+    <main class="app-container">
+
+        <!-- ================= PAGE 1: WELCOME / MOOD SELECTOR ================= -->
+        <section class="page active" id="page-welcome">
+            <div class="welcome-header">
+                <div class="avatar-container">
+                    <!-- Cute Animated Heart Avatar -->
+                    <div class="cute-avatar">💖</div>
+                </div>
+                <h1>Halo Gewa Cantik! 💕</h1>
+                <p class="subtitle">Gimana hari kamu hari ini? Cerita ke aku dong... Pilih perasaan kamu di bawah ya:</p>
+            </div>
+
+            <!-- Mood Buttons Grid -->
+            <div class="mood-grid">
+                <button class="mood-card card-sad" data-mood="sad">
+                    <div class="mood-icon">😢</div>
+                    <div class="mood-label">Aku Sedih</div>
+                </button>
+                <button class="mood-card card-angry" data-mood="angry">
+                    <div class="mood-icon">😡</div>
+                    <div class="mood-label">Aku Kesal</div>
+                </button>
+                <button class="mood-card card-tired" data-mood="tired">
+                    <div class="mood-icon">😴</div>
+                    <div class="mood-label">Aku Capek</div>
+                </button>
+                <button class="mood-card card-miss" data-mood="miss">
+                    <div class="mood-icon">🫠</div>
+                    <div class="mood-label">Kangen Kamu</div>
+                </button>
+            </div>
+
+            <footer class="welcome-footer">
+                <p>Apapun yang Gewa rasakan saat ini, ingat kalau aku selalu ada di sini untuk Gewa. Let's make you feel better! ✨</p>
+            </footer>
+        </section>
+
+
+        <!-- ================= PAGE 2: SAD PAGE (HUG & AFFIRMATION) ================= -->
+        <section class="page" id="page-sad">
+            <div class="section-title">
+                <h2>Gewa Lagi Sedih? 🥺</h2>
+                <p>Sini, aku punya obat penawar sedih paling ampuh buat Gewa!</p>
+            </div>
+
+            <!-- Hug Box -->
+            <div class="interactive-box hug-box">
+                <div class="hug-button-container">
+                    <button id="btn-hug" class="pulse-button">
+                        <span class="hug-emoji">🤗</span>
+                    </button>
+                    <p class="hug-hint">Tekan tombol untuk pelukan erat!</p>
+                </div>
+            </div>
+
+            <!-- Letter / Affirmation Container -->
+            <div class="letter-card">
+                <div class="letter-badge">Surat Kecil untuk Gewa 💌</div>
+                <p id="affirmation-text" class="affirmation-content">Memuat pesan manis buat kamu...</p>
+                <button id="btn-next-affirmation" class="btn-primary">
+                    <span>Buka Pesan Lain ✨</span>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ================= PAGE 3: ANGRY PAGE (BUBBLE WRAP & TIC-TAC-TOE) ================= -->
+        <section class="page" id="page-angry">
+            <div class="section-title">
+                <h2>Lagi Kesal atau Bosan? 😡</h2>
+                <p>Sini, tumpahin kekesalanmu atau main game lucu bareng aku!</p>
+            </div>
+
+            <!-- Game Selector Tabs -->
+            <div class="game-tabs">
+                <button class="tab-btn active" data-target="game-bubble">Bubble Wrap 🫧</button>
+                <button class="tab-btn" data-target="game-tictactoe">Tic-Tac-Toe ❌💖</button>
+            </div>
+
+            <!-- SUB-GAME 1: BUBBLE WRAP -->
+            <div class="game-content active" id="game-bubble">
+                <div class="bubble-score-container">
+                    <div class="score-pill">Gelembung Dipecahkan: <span id="bubble-counter">0</span></div>
+                </div>
+
+                <div class="bubble-wrap-container">
+                    <div class="bubble-grid" id="bubble-wrap-grid">
+                        <!-- Bubbles will be injected by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button id="btn-reset-bubbles" class="btn-primary">
+                        <span>Tiup Baru 🫧</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUB-GAME 2: TIC-TAC-TOE CINTA -->
+            <div class="game-content" id="game-tictactoe">
+                <div class="ttt-status-container">
+                    <div class="ttt-status" id="ttt-status-text">Giliran Gewa (💖)</div>
+                </div>
+
+                <div class="ttt-container">
+                    <div class="ttt-grid" id="ttt-grid-board">
+                        <div class="ttt-cell" data-index="0"></div>
+                        <div class="ttt-cell" data-index="1"></div>
+                        <div class="ttt-cell" data-index="2"></div>
+                        <div class="ttt-cell" data-index="3"></div>
+                        <div class="ttt-cell" data-index="4"></div>
+                        <div class="ttt-cell" data-index="5"></div>
+                        <div class="ttt-cell" data-index="6"></div>
+                        <div class="ttt-cell" data-index="7"></div>
+                        <div class="ttt-cell" data-index="8"></div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button id="btn-reset-ttt" class="btn-primary">
+                        <span>Main Lagi 🎮</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= PAGE 4: TIRED PAGE (RELAXING BREATH) ================= -->
+        <section class="page" id="page-tired">
+            <div class="section-title">
+                <h2>Gewa Lelah Hari Ini? 😴</h2>
+                <p>Ambil napas dalam-dalam dulu yuk. Ikuti lingkaran pernapasan di bawah ini untuk rileks sejenak.</p>
+            </div>
+
+            <!-- Breathing Animation Container -->
+            <div class="breathing-container">
+                <div class="breathing-circle-outer">
+                    <div class="breathing-circle-inner" id="breathing-indicator"></div>
+                    <span id="breathing-text" class="breathing-action">Tarik Napas...</span>
+                </div>
+            </div>
+
+            <!-- Soft comforting quote slider -->
+            <div class="comfort-box">
+                <p id="comfort-text" class="comfort-quote">"Gewa sudah berusaha sangat hebat hari ini. Sekarang saatnya mengistirahatkan tubuh dan pikiranmu yang berharga."</p>
+                <button id="btn-next-comfort" class="btn-secondary">Ganti Kata Tenang 🌸</button>
+            </div>
+        </section>
+
+
+        <!-- ================= PAGE 5: MISS/KANGEN PAGE (MEMORIES & COUPONS) ================= -->
+        <section class="page" id="page-miss">
+            <div class="section-title">
+                <h2>Kangen Ya? 🫠</h2>
+                <p>Sini, intip beberapa kenangan manis kita dan klaim kupon spesial dari aku khusus buat Gewa!</p>
+            </div>
+
+            <!-- Memory Slider Section (Polaroid Style) -->
+            <div class="polaroid-section">
+                <h3>Galeri Memori Hangat 📸</h3>
+                <div class="polaroid-wrapper">
+                    <!-- Polaroid Card -->
+                    <div class="polaroid-card">
+                        <div class="polaroid-img-placeholder">
+                            <!-- Custom Lovely Vector Art inside SVG instead of broken image -->
+                            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                                <path d="M12 35C12 25.6112 19.6112 18 29 18C34.3413 18 39.068 20.4703 42.1462 24.3204C43.149 25.5746 44 26.9678 44 28.5C44 26.9678 44.851 25.5746 45.8538 24.3204C48.932 20.4703 53.6587 18 59 18C68.3888 18 76 25.6112 76 35C76 54.3413 47.9272 74.0244 44.8538 76.1462C44.35 76.4939 43.65 76.4939 43.1462 76.1462C40.0728 74.0244 12 54.3413 12 35Z" fill="#ffb6c1" stroke="#ff85a2" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="polaroid-caption">Waktu kita ketawa bareng hal sepele 🤍</div>
+                    </div>
+                </div>
+                <div class="polaroid-instructions">
+                    💡 *Gewa: Foto-foto aslinya bisa kita pasang nanti ya!*
+                </div>
+            </div>
+
+            <!-- Coupons Section -->
+            <div class="coupons-section">
+                <h3>Kupon Spesial 🎟️</h3>
+                <p class="coupon-sub">Klaim kupon ini dan tunjukkan ke aku di WhatsApp untuk dicairkan di dunia nyata!</p>
+
+                <div class="coupons-grid">
+                    <!-- Coupon 1 -->
+                    <div class="coupon-card" data-coupon-name="Kupon Jalan-Jalan Sore Bareng">
+                        <div class="coupon-ticket">
+                            <div class="coupon-left">
+                                <span class="coupon-emoji">🚗</span>
+                            </div>
+                            <div class="coupon-right">
+                                <h4>Kupon Jalan Bareng</h4>
+                                <p>Berlaku untuk 1x jalan-jalan santai sore atau kulineran bareng aku.</p>
+                                <button class="btn-claim-coupon">Klaim Kupon 🎟️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coupon 2 -->
+                    <div class="coupon-card" data-coupon-name="Kupon Jajan Ice Cream Rasa Bebas">
+                        <div class="coupon-ticket">
+                            <div class="coupon-left">
+                                <span class="coupon-emoji">🍦</span>
+                            </div>
+                            <div class="coupon-right">
+                                <h4>Kupon Ice Cream</h4>
+                                <p>Bebas pilih rasa es krim kesukaanmu, aku yang bayar!</p>
+                                <button class="btn-claim-coupon">Klaim Kupon 🎟️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coupon 3 -->
+                    <div class="coupon-card" data-coupon-name="Kupon Ditemani Telponan / Ngobrol">
+                        <div class="coupon-ticket">
+                            <div class="coupon-left">
+                                <span class="coupon-emoji">📞</span>
+                            </div>
+                            <div class="coupon-right">
+                                <h4>Kupon Temen Telponan</h4>
+                                <p>Ditemani telponan/call kapan pun kamu butuh temen ngobrol.</p>
+                                <button class="btn-claim-coupon">Klaim Kupon 🎟️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coupon 4 -->
+                    <div class="coupon-card" data-coupon-name="Kupon Bebas Ngedumel dan Curhat 1 Jam">
+                        <div class="coupon-ticket">
+                            <div class="coupon-left">
+                                <span class="coupon-emoji">🗣️</span>
+                            </div>
+                            <div class="coupon-right">
+                                <h4>Kupon Curhat Puas</h4>
+                                <p>Dengar keluh kesahmu selama 1 jam penuh tanpa diinterupsi.</p>
+                                <button class="btn-claim-coupon">Klaim Kupon 🎟️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Overlay Hug Animation Container -->
+    <div id="hug-overlay" class="overlay-hug">
+        <div class="hug-message-box">
+            <div class="hug-animation-graphics">
+                <span class="animated-heart">❤️</span>
+                <span class="animated-bear">🧸</span>
+                <span class="animated-heart">❤️</span>
+            </div>
+            <h2>Pelukan Erat Dikirim!</h2>
+            <p>Gewa, tarik napas... Semoga pelukan virtual ini bisa bikin kamu merasa lebih tenang ya. Aku selalu siap nemenin dan dukung kamu. Jangan sedih lagi yaa... 🥰</p>
+            <button id="btn-close-hug" class="btn-primary">Tutup 🌸</button>
+        </div>
+    </div>
+
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
